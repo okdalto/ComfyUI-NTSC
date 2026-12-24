@@ -64,6 +64,10 @@ Both nodes have the same settings. The defaults already give the basic NTSC enco
 | `_vhs_chroma_vert_blend` | BOOLEAN | off | Blends the color of neighboring lines. Also needs `_output_ntsc`. |
 | `_vhs_svideo_out` | BOOLEAN | off | Skips the second composite encode after the tape. |
 
+## Example workflows
+
+There is no example file yet. Connect Load Image → NTSC Image Processor → Save Image, or Load Video → NTSC Video Processor → Save Video.
+
 ## Known issues
 
 - Processing is slow. Lower `_image_size` for long videos.
