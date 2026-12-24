@@ -67,7 +67,7 @@ Both nodes have the same settings. The defaults already give the basic NTSC enco
 ## Known issues
 
 - Processing is slow. Lower `_image_size` for long videos.
-- The random seed is fixed, so the same settings give the same noise (only the head switching jitter varies). Every image of a batch gets the same noise pattern.
+- The random seed is fixed, so the same settings give the same noise, and every image of a batch gets the same pattern. The frequency noise and the head switching jitter are the exceptions and change every time.
 - The top pixel row is left unprocessed.
 
 ## Credits and citation
