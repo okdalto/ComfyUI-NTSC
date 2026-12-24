@@ -263,67 +263,54 @@ class ImageProcessor:
         _vhs_svideo_out,
         _output_ntsc,
         _black_line_cut,
-    ):    
-        # torch tensor -> cv2 image
-        image = tensor_to_cv2(image)
-    
-        # process_image에 모든 오버라이드 전달
-        processed_image = self.proc.process_image(
-            image,
-            height=_image_size,
-            seed=24,
-            ntsc_overrides={
-                # FLOAT/INT 슬라이더
-                "_composite_preemphasis": _composite_preemphasis,
-                "_vhs_out_sharpen": _vhs_out_sharpen,
-                "_vhs_edge_wave": _vhs_edge_wave,
-                "_ringing": _ringing,
-                "_ringing_power": _ringing_power,
-                "_ringing_shift": _ringing_shift,
-                "_freq_noise_size": _freq_noise_size,
-                "_freq_noise_amplitude": _freq_noise_amplitude,
-                "_color_bleed_horiz": _color_bleed_horiz,
-                "_color_bleed_vert": _color_bleed_vert,
-                "_video_chroma_noise": _video_chroma_noise,
-                "_video_chroma_phase_noise": _video_chroma_phase_noise,
-                "_video_chroma_loss": _video_chroma_loss,
-                "_video_noise": _video_noise,
-                "_video_scanline_phase_shift": _video_scanline_phase_shift,
-                "_video_scanline_phase_shift_offset": _video_scanline_phase_shift_offset,
-                "_head_switching_speed": _head_switching_speed,
-    
-                # 체크박스(BOOLEAN)
-                "_vhs_head_switching": _vhs_head_switching,
-                "_color_bleed_before": _color_bleed_before,
-                "_enable_ringing2": _enable_ringing2,
-                "_composite_in_chroma_lowpass": _composite_in_chroma_lowpass,
-                "_composite_out_chroma_lowpass": _composite_out_chroma_lowpass,
-                "_composite_out_chroma_lowpass_lite": _composite_out_chroma_lowpass_lite,
-                "_emulating_vhs": _emulating_vhs,
-                "_nocolor_subcarrier": _nocolor_subcarrier,
-                "_vhs_chroma_vert_blend": _vhs_chroma_vert_blend,
-                "_vhs_svideo_out": _vhs_svideo_out,
-                "_output_ntsc": _output_ntsc,
-                "_black_line_cut": _black_line_cut,
-            },
-        )
-    
-        # cv2 image -> torch tensor
-        image = cv2_to_tensor(processed_image)
-        return (image,)
+    ):
+        ntsc_overrides = {
+            # FLOAT/INT 슬라이더
+            "_composite_preemphasis": _composite_preemphasis,
+            "_vhs_out_sharpen": _vhs_out_sharpen,
+            "_vhs_edge_wave": _vhs_edge_wave,
+            "_ringing": _ringing,
+            "_ringing_power": _ringing_power,
+            "_ringing_shift": _ringing_shift,
+            "_freq_noise_size": _freq_noise_size,
+            "_freq_noise_amplitude": _freq_noise_amplitude,
+            "_color_bleed_horiz": _color_bleed_horiz,
+            "_color_bleed_vert": _color_bleed_vert,
+            "_video_chroma_noise": _video_chroma_noise,
+            "_video_chroma_phase_noise": _video_chroma_phase_noise,
+            "_video_chroma_loss": _video_chroma_loss,
+            "_video_noise": _video_noise,
+            "_video_scanline_phase_shift": _video_scanline_phase_shift,
+            "_video_scanline_phase_shift_offset": _video_scanline_phase_shift_offset,
+            "_head_switching_speed": _head_switching_speed,
 
+            # 체크박스(BOOLEAN)
+            "_vhs_head_switching": _vhs_head_switching,
+            "_color_bleed_before": _color_bleed_before,
+            "_enable_ringing2": _enable_ringing2,
+            "_composite_in_chroma_lowpass": _composite_in_chroma_lowpass,
+            "_composite_out_chroma_lowpass": _composite_out_chroma_lowpass,
+            "_composite_out_chroma_lowpass_lite": _composite_out_chroma_lowpass_lite,
+            "_emulating_vhs": _emulating_vhs,
+            "_nocolor_subcarrier": _nocolor_subcarrier,
+            "_vhs_chroma_vert_blend": _vhs_chroma_vert_blend,
+            "_vhs_svideo_out": _vhs_svideo_out,
+            "_output_ntsc": _output_ntsc,
+            "_black_line_cut": _black_line_cut,
+        }
 
-    """
-        The node will always be re executed if any of the inputs change but
-        this method can be used to force the node to execute again even when the inputs don't change.
-        You can make this node return a number or a string. This value will be compared to the one returned the last time the node was
-        executed, if it is different the node will be executed again.
-        This method is used in the core repo for the LoadImage node where they return the image hash as a string, if the image hash
-        changes between executions the LoadImage node is executed again.
-    """
-    #@classmethod
-    #def IS_CHANGED(s, image, string_field, _video_noise, _color_bleed_horiz, _ringing, print_to_screen):
-    #    return ""
+        # 배치의 모든 이미지를 한 장씩 처리
+        outputs = []
+        for i in range(image.shape[0]):
+            processed = self.proc.process_image(
+                tensor_to_cv2(image[i:i+1]),
+                height=_image_size,
+                seed=24,
+                ntsc_overrides=ntsc_overrides,
+            )
+            outputs.append(cv2_to_tensor(processed))
+        return (torch.cat(outputs, dim=0),)
+
 
 # 노드 등록
 NODE_CLASS_MAPPINGS = {
