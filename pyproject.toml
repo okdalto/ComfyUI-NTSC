@@ -1,12 +1,14 @@
 [project]
 name = "comfy_ntsc_node"
-description = "ComfyUI nodes that apply an analog NTSC/VHS video effect to images and video, based on ntscqt"
+description = "ComfyUI nodes that apply an analog NTSC/VHS effect to images and video, with signal processing code from ntscqt."
 version = "1.0.0"
 license = {file = "LICENSE"}
 dependencies = ["numpy", "scipy", "opencv-python"]
 
 [project.urls]
 Repository = "https://github.com/okdalto/comfy_ntsc_node"
+Documentation = "https://github.com/okdalto/comfy_ntsc_node#readme"
+"Bug Tracker" = "https://github.com/okdalto/comfy_ntsc_node/issues"
 
 [tool.comfy]
 PublisherId = "seonghyeon"
