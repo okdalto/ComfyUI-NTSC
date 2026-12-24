@@ -1,4 +1,4 @@
-# comfy_ntsc_node
+# ComfyUI-NTSC
 
 ComfyUI nodes that apply an analog NTSC/VHS effect to images and video, with signal processing code from ntscqt.
 
@@ -10,8 +10,8 @@ The effect is a simulation of the composite signal, not an overlay: the picture 
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/okdalto/comfy_ntsc_node.git
-cd comfy_ntsc_node
+git clone https://github.com/okdalto/ComfyUI-NTSC.git
+cd ComfyUI-NTSC
 pip install -r requirements.txt
 ```
 
