@@ -63,15 +63,13 @@ class NTSCProcessor:
             self._apply_ntsc_overrides(nt, ntsc_overrides)
 
         processed_frames: List[np.ndarray] = []
-        prev = None
         for idx, frame in enumerate(frames):
             resized = cv2.resize(frame, out_size, interpolation=cv2.INTER_AREA)
             resized = self._trim_to_4width(resized)
 
-            out = self._ntsc_apply(nt, resized, prev)
+            out = self._ntsc_apply(nt, resized)
             processed_frames.append(out)
 
-            prev = resized
             if (idx + 1) % 50 == 0:
                 print(f"  - processed {idx+1}/{len(frames)} frames")
 
@@ -111,10 +109,10 @@ class NTSCProcessor:
                 print(f"[WARN] Unknown NTSC parameter ignored: {k}")
 
     @staticmethod
-    def _ntsc_apply(nt: Ntsc, frame1: np.ndarray, frame2: Optional[np.ndarray] = None) -> np.ndarray:
-        if frame2 is None:
-            frame2 = frame1
-        out = nt.composite_layer(frame1, frame2, field=2, fieldno=2)
+    def _ntsc_apply(nt: Ntsc, frame: np.ndarray) -> np.ndarray:
+        # composite_layer() builds its result from the second image only; the first
+        # one is just checked for its shape. Passing two different frames shifts the video.
+        out = nt.composite_layer(frame, frame, field=2, fieldno=2)
         ntsc_out = cv2.convertScaleAbs(out)
         ntsc_out[1:-1:2] = ntsc_out[0:-2:2] / 2 + ntsc_out[2::2] / 2
         return ntsc_out
