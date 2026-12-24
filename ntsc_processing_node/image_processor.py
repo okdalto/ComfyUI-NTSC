@@ -31,7 +31,7 @@ def cv2_to_tensor(img_bgr: np.ndarray) -> torch.Tensor:
     return t.clamp_(0.0, 1.0)
 
 
-class ImageProcessor:
+class NTSCImageProcessor:
     def __init__(self):
         self.proc = NTSCProcessor()
 
@@ -294,10 +294,17 @@ class ImageProcessor:
         return (torch.cat(outputs, dim=0),)
 
 
+class ImageProcessor(NTSCImageProcessor):
+    # Old, generic node ID. Kept so that saved workflows still load.
+    DEPRECATED = True
+
+
 # 노드 등록
 NODE_CLASS_MAPPINGS = {
+    "NTSCImageProcessor": NTSCImageProcessor,
     "ImageProcessor": ImageProcessor,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "ImageProcessor": "NTSC Image Processor",
+    "NTSCImageProcessor": "NTSC Image Processor",
+    "ImageProcessor": "NTSC Image Processor (old ID)",
 }

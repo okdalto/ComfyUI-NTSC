@@ -33,7 +33,7 @@ def cv2_to_tensor(img_bgr: np.ndarray) -> torch.Tensor:
     t = torch.from_numpy(rgb).unsqueeze(0).contiguous()
     return t.clamp_(0.0, 1.0)
 
-class VideoProcessor:
+class NTSCVideoProcessor:
     def __init__(self):
         self.proc = NTSCProcessor()
 
@@ -299,10 +299,17 @@ class VideoProcessor:
         return (VideoFromComponents(new_comps),)
 
 
+class VideoProcessor(NTSCVideoProcessor):
+    # Old, generic node ID. Kept so that saved workflows still load.
+    DEPRECATED = True
+
+
 NODE_CLASS_MAPPINGS = {
+    "NTSCVideoProcessor": NTSCVideoProcessor,
     "VideoProcessor": VideoProcessor,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "VideoProcessor": "NTSC Video Processor",
+    "NTSCVideoProcessor": "NTSC Video Processor",
+    "VideoProcessor": "NTSC Video Processor (old ID)",
 }
