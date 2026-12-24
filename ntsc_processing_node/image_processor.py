@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import torch
-from custom_nodes.sh.app import NTSCProcessor
+from .app import NTSCProcessor
 
 def tensor_to_cv2(image: torch.Tensor) -> np.ndarray:
     if not isinstance(image, torch.Tensor):

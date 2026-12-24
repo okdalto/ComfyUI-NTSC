@@ -1,6 +1,7 @@
+# From app/ntsc.py of JargeZ/ntscqt (Apache-2.0). Changed in this repository:
+# ringPattern.npy is loaded from the folder of this file.
 import math
 import random
-import sys
 from enum import Enum
 from pathlib import Path
 from typing import List
@@ -18,14 +19,8 @@ M_PI = math.pi
 Int_MIN_VALUE = -2147483648
 Int_MAX_VALUE = 2147483647
 
-ring_pattern_real_path = 'app/ringPattern.npy'
-if getattr(sys, 'frozen', False):
-    ring_pattern_real_path = f'{sys._MEIPASS}/app/ringPattern.npy'
-
-ring_pattern_real_path = "./custom_nodes/sh/app/ringPattern.npy"
-
-ring_pattern_path = Path(ring_pattern_real_path)
-RingPattern = np.load(str(ring_pattern_path.resolve()))
+ring_pattern_path = Path(__file__).resolve().parent / 'ringPattern.npy'
+RingPattern = np.load(str(ring_pattern_path))
 
 
 def ringing(img2d, alpha=0.5, noiseSize=0, noiseValue=2, clip=True, seed=None):

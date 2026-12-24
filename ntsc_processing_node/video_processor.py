@@ -1,10 +1,8 @@
 from fractions import Fraction
-from typing import Tuple
-from comfy_api.input.video_types import VideoInput
 import numpy as np
 import cv2
 import torch
-from custom_nodes.sh.app import NTSCProcessor
+from .app import NTSCProcessor
 from comfy_api.util import VideoComponents
 from comfy_api.input_impl import VideoFromComponents
 
