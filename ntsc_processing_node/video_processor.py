@@ -49,8 +49,7 @@ class VideoProcessor:
                     "min": 128,
                     "max": 2048,
                     "step": 64,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 # --- VHS / Composite sliders (INT / FLOAT 범위 반영) ---
@@ -60,24 +59,21 @@ class VideoProcessor:
                     "max": 10.0,
                     "step": 0.01,
                     "round": 0.001,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_vhs_out_sharpen": ("INT", {
                     "default": 1,
                     "min": 1,
                     "max": 5,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_vhs_edge_wave": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 10,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_ringing": ("FLOAT", {
@@ -86,16 +82,14 @@ class VideoProcessor:
                     "max": 1.0,
                     "step": 0.01,
                     "round": 0.001,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_ringing_power": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 10,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_ringing_shift": ("FLOAT", {
                     "default": 0.0,
@@ -103,8 +97,7 @@ class VideoProcessor:
                     "max": 3.0,
                     "step": 0.01,
                     "round": 0.001,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_freq_noise_size": ("FLOAT", {
@@ -113,16 +106,14 @@ class VideoProcessor:
                     "max": 2.0,
                     "step": 0.01,
                     "round": 0.001,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_freq_noise_amplitude": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 5,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_color_bleed_horiz": ("INT", {
@@ -130,16 +121,14 @@ class VideoProcessor:
                     "min": 0,
                     "max": 10,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_color_bleed_vert": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 10,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_video_chroma_noise": ("INT", {
@@ -147,32 +136,28 @@ class VideoProcessor:
                     "min": 0,
                     "max": 16384,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_video_chroma_phase_noise": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 50,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_video_chroma_loss": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 800,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_video_noise": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 4200,
                     "step": 100,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_video_scanline_phase_shift": ("INT", {
@@ -180,16 +165,14 @@ class VideoProcessor:
                     "min": 0,
                     "max": 270,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
                 "_video_scanline_phase_shift_offset": ("INT", {
                     "default": 0,
                     "min": 0,
                     "max": 3,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 "_head_switching_speed": ("INT", {
@@ -197,8 +180,7 @@ class VideoProcessor:
                     "min": 0,
                     "max": 100,
                     "step": 1,
-                    "display": "number",
-                    "lazy": True
+                    "display": "number"
                 }),
     
                 # --- Checkboxes (BOOLEAN) ---
